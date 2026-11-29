@@ -1,16 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Birthday Girl ❤️</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-<style>
 
 <style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
+    min-height: 100vh;
     background: radial-gradient(circle at center, #29200e, #090909 80%);
+    font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
 }
+
+/* GOLDEN PARTICLE BACKGROUND */
 
 .golden-particles {
     position: fixed;
@@ -34,95 +49,118 @@ body {
         transform: translateY(0) translateX(0) scale(0.5);
         opacity: 0;
     }
+
     20% {
         opacity: 1;
     }
+
     80% {
         opacity: 0.8;
     }
+
     100% {
         transform: translateY(-110vh) translateX(50px) scale(1.2);
         opacity: 0;
     }
 }
+
+/* MAIN CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* HEADING */
+
+h1 {
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* IMAGE GALLERY */
+
+.gallery img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+/* MESSAGE BOX */
+
+.message {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.15);
+}
+
+/* BUTTON */
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #d4a017;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    font-size: 18px;
+    margin-top: 20px;
+    color: #ffd700;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    .gallery img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+
 </style>
+</head>
+
+<body>
+
+<!-- GOLDEN PARTICLES -->
 
 <div class="golden-particles" id="goldParticles"></div>
 
-<script>
-const goldContainer = document.getElementById("goldParticles");
-
-for (let i = 0; i < 90; i++) {
-    const particle = document.createElement("div");
-    particle.className = "gold-particle";
-
-    const size = Math.random() * 5 + 2;
-
-    particle.style.width = size + "px";
-    particle.style.height = size + "px";
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
-    particle.style.animationDelay = Math.random() * 10 + "s";
-
-    goldContainer.appendChild(particle);
-}
-</script>
-
-body{
-    margin:0;
-    background:linear-gradient(to bottom, #fff0f5, #ffffff);
-    font-family:'Quicksand', sans-serif;
-}
-.container{
-    max-width:700px;
-    margin:auto;
-    padding:20px;
-    text-align:center;
-}
-h1{color:#ff4d79;}
-.gallery img{
-    width:100px;
-    height:100px;
-    object-fit:cover;
-    border-radius:15px;
-    margin:5px;
-}
-.message{
-    background:white;
-    padding:20px;
-    border-radius:20px;
-    margin:20px 0;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-}
-button{
-    padding:15px 30px;
-    border:none;
-    border-radius:30px;
-    background:#ff4d79;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-}
-.countdown{
-    font-size:18px;
-    margin-top:20px;
-    color:#ff4d79;
-}
-</style>
-</head>
-<body>
+<!-- MAIN WEBSITE -->
 
 <div class="container">
+
     <h1>My Love 💕</h1>
 
     <div class="gallery">
-        <!-- Replace image1.jpg etc with your images -->
-        <img src="image1.jpg">
-        <img src="image2.jpg">
-        <img src="image3.jpg">
+
+        <img src="image1.jpg" alt="Photo 1">
+        <img src="image2.jpg" alt="Photo 2">
+        <img src="image3.jpg" alt="Photo 3">
+
     </div>
 
     <div class="message">
+
         <p>
         From the day you came into my life,<br>
         everything feels warmer and happier.<br><br>
@@ -133,34 +171,84 @@ button{
         Thank you for being you.<br>
         Will you wanna be mine forever? 💘
         </p>
+
     </div>
 
-    <button onclick="alert('I LOVE YOU ❤️')">Tap if you love me 💕</button>
+    <button onclick="alert('I LOVE YOU ❤️')">
+        Tap if you love me 💕
+    </button>
 
     <div class="countdown" id="timer"></div>
 
-    <p style="margin-top:20px;">I love you more than words can ever say ❤️</p>
+    <p style="margin-top:20px; color:white;">
+        I love you more than words can ever say ❤️
+    </p>
+
 </div>
 
+<!-- GOLDEN PARTICLE JAVASCRIPT -->
+
 <script>
-// Countdown to Feb 14
-const valentine = new Date("Feb 14, 2026 00:00:00").getTime();
+
+const goldContainer = document.getElementById("goldParticles");
+
+for (let i = 0; i < 90; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "gold-particle";
+
+    const size = Math.random() * 5 + 2;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    particle.style.left = Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (5 + Math.random() * 10) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    goldContainer.appendChild(particle);
+
+}
+
+</script>
+
+<!-- COUNTDOWN JAVASCRIPT -->
+
+<script>
+
+// Countdown to February 14, 2027
+
+const valentine = new Date("Feb 14, 2027 00:00:00").getTime();
+
 const timer = document.getElementById("timer");
 
-setInterval(()=>{
+setInterval(() => {
+
     const now = new Date().getTime();
+
     const diff = valentine - now;
 
-    const d = Math.floor(diff / (1000*60*60*24));
-    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
-    const s = Math.floor((diff % (1000*60)) / 1000);
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
 
-    timer.innerHTML = `Counting every second till Valentine’s Day 💝<br>
-    ${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
-},1000);
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    timer.innerHTML = `
+        Counting every second till Valentine's Day 💝<br>
+        ${d} Days ${h} Hours ${m} Minutes ${s} Seconds
+    `;
+
+}, 1000);
+
 </script>
 
 </body>
 </html>
-
