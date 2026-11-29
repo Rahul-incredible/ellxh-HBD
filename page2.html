@@ -52,18 +52,79 @@
       display: none;
     }
   </style>
+
+<style>
+body {
+    background: linear-gradient(-45deg, #10002b, #240046, #3c096c, #10002b);
+    background-size: 400% 400%;
+    animation: galaxy 15s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes galaxy {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.galaxy-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.galaxy-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff, 0 0 15px #c77dff;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+</style>
+
+<div class="galaxy-stars" id="galaxyStars"></div>
+
+<script>
+const starContainer = document.getElementById("galaxyStars");
+
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement("div");
+    star.className = "galaxy-star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (1 + Math.random() * 3) + "s";
+
+    starContainer.appendChild(star);
+}
+</script>
+  
 </head>
 <body>
 
 <div class="page" id="page1">
-  <h1>Hey Ellah 💖</h1>
-  <br>
-   “Happy birthday!
+  <h1>Hey Baby 💖</h1>
   <br>  to the girl who stole my heart and never gave it back.
   <br>  Keep it, it looks good on you hehehe.”🫶🏻
   <br>  I want to say that it does not matter,
   <br>  how far we are I'm only and you are only and only mine.
-  <br>             I love you Ellah 💖
+  <br>             I love you Ellah(wifyy) 💖
   <br><br>
   <button onclick="nextPage()">Next ➜</button>
 </div>
