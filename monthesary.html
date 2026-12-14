@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e8f1">
+<title>Our first Monthsary ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f6cbdc;
+  --rose: #d98cac;
+  --lavender: #dcd2f5;
+  --cream: #fff8f5;
+  --text: #72566c;
+  --dark: #4e3a53;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0, transparent 35%),
+    linear-gradient(140deg, #fce5ed, #e9dffb, #f9e9ed);
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-heart {
+  font-size: 65px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.18); }
+}
+
+.intro-small {
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.intro-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 12vw, 95px);
+  color: #b86d91;
+  margin: 20px 0;
+}
+
+.open-btn {
+  border: 1px solid #dba1bd;
+  color: #9b6282;
+  background: #ffffff8c;
+  padding: 14px 35px;
+  border-radius: 40px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: #fff;
+  transform: translateY(-4px);
+}
+
+#main {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#main.show {
+  opacity: 1;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 40px 20px;
+  background:
+    linear-gradient(#fff2f5a8, #f5e9f8bb),
+    url("background.jpg") center/cover no-repeat,
+    linear-gradient(135deg, #f8dce9, #e6ddf8);
+}
+
+.hero-content {
+  max-width: 750px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: #9c718c;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 13vw, 120px);
+  color: #bd7698;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 4vw, 23px);
+  font-style: italic;
+  color: #86667f;
+  line-height: 1.8;
+}
+
+.hero-heart {
+  font-size: 40px;
+  margin: 25px 0;
+}
+
+.scroll {
+  margin-top: 65px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  animation: updown 2s infinite;
+}
+
+@keyframes updown {
+  50% { transform: translateY(8px); }
+}
+
+section {
+  padding: 100px 22px;
+  text-align: center;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #bd83a3;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(45px, 9vw, 70px);
+  color: #b87597;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.story {
+  background: linear-gradient(180deg, #fff8f5, #fceaf1);
+}
+
+.story-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 40px 30px;
+  background: #ffffffa8;
+  border: 1px solid #efd5e2;
+  border-radius: 25px;
+  box-shadow: 0 15px 50px #c38eaa18;
+}
+
+.story-card p {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 2.1;
+  color: #80627b;
+}
+
+.story-card .signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: #bd7698;
+  margin-top: 25px;
+}
+
+.memories {
+  background: linear-gradient(130deg, #f3eafd, #fff0f5);
+}
+
+.gallery {
+  max-width: 850px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.photo {
+  background: #fff;
+  padding: 9px 9px 20px;
+  border-radius: 9px;
+  box-shadow: 0 10px 30px #9c719c22;
+  transform: rotate(-2deg);
+  transition: .4s;
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo:hover {
+  transform: rotate(0) translateY(-7px);
+}
+
+.photo img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.photo p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  padding-top: 12px;
+}
+
+.promise {
+  background: #fff8f5;
+}
+
+.promise-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px;
+  border: 1px solid #edd0e1;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #fff, #fceaf2);
+}
+
+.promise-box p {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 2;
+}
+
+.surprise {
+  background: linear-gradient(135deg, #f5e6f6, #fce5ed);
+}
+
+.surprise-btn {
+  border: none;
+  border-radius: 35px;
+  padding: 15px 35px;
+  background: #cf91b0;
+  color: white;
+  font-size: 15px;
+  box-shadow: 0 7px 20px #bd83a344;
+  transition: .3s;
+}
+
+.surprise-btn:hover {
+  transform: scale(1.05);
+}
+
+#secret {
+  display: none;
+  max-width: 600px;
+  margin: 35px auto 0;
+  padding: 35px;
+  border-radius: 20px;
+  background: #ffffffd9;
+  animation: appear 1s ease;
+}
+
+#secret h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 45px;
+  color: #bd7698;
+  margin-bottom: 15px;
+}
+
+#secret p {
+  line-height: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.music {
+  background: #fff8f5;
+}
+
+.music-card {
+  max-width: 450px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #fbe4ed, #e9e0f8);
+}
+
+.music-card button {
+  border: 0;
+  background: #fff;
+  color: #a56e91;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin-top: 15px;
+}
+
+.music-note {
+  font-size: 45px;
+  animation: heartbeat 2s infinite;
+}
+
+footer {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f2dfea, #e6ddf6);
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: #b87597;
+  font-weight: 400;
+}
+
+footer p {
+  margin-top: 15px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .7;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:600px) {
+  section { padding: 75px 18px; }
+
+  .gallery { gap: 10px; }
+
+  .photo img { height: 175px; }
+
+  .story-card { padding: 28px 20px; }
+
+  .promise-box { padding: 25px 18px; }
+
+  .hero { min-height: 90vh; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+<div id="intro">
+  <div class="intro-heart">♡</div>
+  <div class="intro-small">A LITTLE SOMETHING FOR</div>
+  <h1 class="intro-title">My Girl</h1>
+  <p style="font-family:'Playfair Display';font-style:italic">
+    A little universe made just for you.
+  </p>
+  <button class="open-btn" onclick="openWebsite()">
+    Open your surprise ♡
+  </button>
+</div>
+
+<div id="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">15 DECEMBER · OUR LITTLE STORY</div>
+
+    <h1>Happy Monthiversary</h1>
+
+    <p>
+      To my princess,<br>
+      one month of us, and a thousand reasons to smile.
+    </p>
+
+    <div class="hero-heart">♡</div>
+
+    <p style="font-size:15px">
+      Every beautiful story has a beginning.<br>
+      I'm glad ours began.
+    </p>
+
+    <div class="scroll">SCROLL TO EXPLORE ↓</div>
+  </div>
+</header>
+
+<!-- LOVE LETTER -->
+<section class="story">
+  <div class="section-label">A LETTER FROM MY HEART</div>
+  <h2 class="section-title">Dear Wifeyyy...</h2>
+
+  <div class="story-card">
+    <p>
+      Happy 1st Monthiversary, Babyy. ❤️
+
+      <br><br>
+
+      It's only been one month, but somehow you've become
+      such a beautiful part of my everyday life.
+
+      <br><br>
+
+      I don't know how to explain it perfectly, but there's
+      something special about having you in my life.
+      Your presence makes ordinary days feel a little more
+      beautiful.My life completely changed since i met u.
+      i used to be more happy now and the reason is just you.
+
+      <br><br>
+
+      I know we're not perfect. We might have little fights,
+      misunderstandings, and difficult days. But I hope we
+      never stop understanding each other, learning together,
+      and choosing each-other to make this relationship better.
+
+      <br><br>
+
+      I don't want just beautiful moments with you.
+      I want the real ones too — the silly conversations,
+      random laughter, late-night talks, and everything
+      in between for my whole life.
+
+      <br><br>
+
+      One month is just the beginning of our story.
+      And I hope we have countless chapters left to write HEHEHEHE.
+
+      <br><br>
+
+      I love you, Babyyy. More than these words can express.
+    </p>
+
+    <div class="signature">Forever yours ♡</div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<!-- <section class="memories">
+  <div class="section-label">LITTLE MOMENTS, BIG FEELINGS</div>
+  <h2 class="section-title">Our Memories</h2>
+
+  <p style="font-family:'Playfair Display';font-style:italic">
+    Every picture holds a little piece of our story.
+  </p>
+
+  <div class="gallery">
+    <div class="photo">
+      <img src="photo1.jpg" alt="Our memory one">
+      <p>My favourite moment ♡</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo2.jpg" alt="Our memory two">
+      <p>A little happiness</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo3.jpg" alt="Our memory three">
+      <p>Just you and me</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo4.jpg" alt="Our memory four">
+      <p>One of many more ♡</p>
+    </div>
+  </div>
+</section> -->
+
+<!-- PROMISE -->
+<section class="promise">
+  <div class="section-label">A LITTLE PROMISE</div>
+  <h2 class="section-title">For You, Ellah</h2>
+
+  <div class="promise-box">
+    <p>
+      I promise to keep loving you.
+
+      <br><br>
+
+      To listen when you need to be heard.
+
+      <br><br>
+
+      To celebrate your happiness and support you
+      through difficult days.
+
+      <br><br>
+
+      To never take the little things between us for granted.
+
+      <br><br>
+
+      And most importantly, to keep putting effort
+      into our beautiful little story.
+
+      <br><br>
+
+      You deserve love that is patient, honest,
+      and full of care. ❤️
+    </p>
+  </div>
+</section>
+
+<!-- SECRET SURPRISE -->
+<section class="surprise">
+  <div class="section-label">ONE LAST THING...</div>
+  <h2 class="section-title">A Secret For You</h2>
+
+  <p style="margin-bottom:25px">
+    Babyyy, there's something I want you to know...
+  </p>
+
+  <button class="surprise-btn" onclick="revealSecret()">
+    Open my heart 💌
+  </button>
+
+  <div id="secret">
+    <h3> Babee♡</h3>
+
+    <p>
+      If I could choose one thing to experience again,
+      I'd choose all those little moments that brought
+      us closer.
+
+      <br><br>
+
+      Thank you for being you.
+
+      <br><br>
+
+      This is our first month, not the end of anything,
+      but the beginning of something beautiful.
+
+      <br><br>
+
+       Again Happy Monthiversary, Babyyy!
+
+      <br><br>
+
+      I love you sooo muchhh. ❤️
+    </p>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music">
+  <div class="section-label">A MELODY FOR YOU</div>
+  <h2 class="section-title">Our Little Song</h2>
+
+  <div class="music-card">
+    <div class="music-note">♫</div>
+
+    <p style="font-family:'Playfair Display';font-size:19px">
+      A song that reminds me of you.
+    </p>
+
+    <audio id="song" loop preload="none">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()" id="musicButton">
+      ▶ Play our song
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>To many more months...</h2>
+  <p>MADE WITH LOVE, JUST FOR YOU</p>
+  <div style="font-size:30px;margin-top:20px">♡</div>
+  <p>OUR STORY · CHAPTER ONE</p>
+</footer>
+
+</div>
+
+<script>
+
+// OPEN WEBSITE
+function openWebsite() {
+  document.getElementById("intro").classList.add("hide");
+  document.getElementById("main").classList.add("show");
+
+  // Start background music only after user interaction
+  // Music can be started manually using the player.
+}
+
+// SECRET MESSAGE
+function revealSecret() {
+  const secret = document.getElementById("secret");
+
+  if (secret.style.display === "block") {
+    secret.style.display = "none";
+  } else {
+    secret.style.display = "block";
+    secret.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
+
+// MUSIC PLAYER
+const song = document.getElementById("song");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (song.paused) {
+    try {
+      await song.play();
+      musicButton.innerHTML = "Ⅱ Pause our song";
+    } catch (error) {
+      musicButton.innerHTML = "Music unavailable";
+    }
+  } else {
+    song.pause();
+    musicButton.innerHTML = "▶ Play our song";
+  }
+}
+
+song.addEventListener("ended", () => {
+  musicButton.innerHTML = "▶ Play our song";
+});
+
+// FLOATING PETALS
+function createPetal() {
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.innerHTML = ["♡", "✿", "♥", "✧"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (12 + Math.random() * 20) + "px";
+  petal.style.color = ["#d995b5", "#c4a8e9", "#f1a9c7"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  const duration = 7 + Math.random() * 7;
+  petal.style.animationDuration = duration + "s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), duration * 1000);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(createPetal, 650);
+}
+
+</script>
+
+</body>
+</html>
