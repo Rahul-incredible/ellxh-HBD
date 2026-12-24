@@ -14,10 +14,6 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
-<div id="ui">
-  <button id="replay">🎄 Write it again</button>
-  <button id="next" onclick="window.location.href='next.html'">Next →</button>
-</div>
 <div id="credit">made by @arpita_techai</div>
 <script type="module">
 import * as THREE from 'three';
@@ -194,6 +190,10 @@ renderer.setAnimationLoop(() => {
   composer.render();
 });
 </script>
+  <div id="ui">
+  <button id="replay">🎄 Write it again</button>
+  <button id="next" onclick="window.location.href='christmas.html'">Next →</button>
+</div>
 </body>
 </html>
 ```
