@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#19172e">
+<title> Christmas Wish🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:#17182c;
+  color:#fff4f2;
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  background:
+    radial-gradient(circle at 50% 35%,#645477 0%,transparent 40%),
+    linear-gradient(150deg,#15172b,#32253f,#56394f);
+  transition:1.3s;
+}
+
+#intro.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-tree { font-size:75px; animation:glow 2s infinite alternate; }
+
+@keyframes glow {
+  from { filter:drop-shadow(0 0 8px #e7c58d); }
+  to { filter:drop-shadow(0 0 30px #f9dba7); }
+}
+
+.intro-small {
+  letter-spacing:5px;
+  font-size:10px;
+  color:#e8cfae;
+  margin-top:25px;
+}
+
+.intro-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(60px,12vw,100px);
+  color:#f4d5df;
+  margin:20px 0;
+}
+
+.open-btn {
+  padding:14px 32px;
+  border:1px solid #e5c89d;
+  background:#ffffff12;
+  color:#fff0dc;
+  border-radius:40px;
+  margin-top:25px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.open-btn:hover { background:#ffffff25; transform:scale(1.05); }
+
+#main {
+  opacity:0;
+  transition:1.5s;
+}
+
+#main.show { opacity:1; }
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:35px 20px;
+  position:relative;
+  background:
+    linear-gradient(#17182b77,#17182bcc),
+    url("christmas-bg.jpg") center/cover no-repeat,
+    linear-gradient(135deg,#29253d,#65445b);
+}
+
+.hero-content {
+  max-width:750px;
+  animation:appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.eyebrow {
+  letter-spacing:5px;
+  font-size:11px;
+  color:#e9cda6;
+}
+
+.hero h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(65px,13vw,125px);
+  color:#f4d9e5;
+  font-weight:400;
+  margin:25px 0;
+  text-shadow:0 0 35px #eeb6d255;
+}
+
+.hero p {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(17px,4vw,23px);
+  line-height:1.9;
+  color:#f6e9e9;
+}
+
+.hero-icon { font-size:48px; margin:25px 0; }
+
+.scroll {
+  margin-top:70px;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#e8cfae;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform:translateY(8px); }
+}
+
+section {
+  padding:100px 22px;
+  text-align:center;
+}
+
+.label {
+  letter-spacing:5px;
+  font-size:10px;
+  color:#d6b58f;
+  margin-bottom:18px;
+}
+
+.title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,9vw,75px);
+  font-weight:400;
+  color:#f0cbd9;
+  margin-bottom:30px;
+}
+
+.letter {
+  max-width:720px;
+  margin:auto;
+  padding:40px 30px;
+  border:1px solid #e5cba34c;
+  border-radius:22px;
+  background:#ffffff0c;
+  backdrop-filter:blur(10px);
+  box-shadow:0 15px 50px #0003;
+}
+
+.letter p {
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  line-height:2.1;
+  color:#f2e6e9;
+  text-align:left;
+  white-space:pre-line;
+}
+
+.signature {
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:#f0c4d7;
+  margin-top:25px;
+}
+
+.winter {
+  background:linear-gradient(180deg,#202039,#353047);
+}
+
+.wish-grid {
+  max-width:850px;
+  margin:40px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.wish {
+  padding:30px 20px;
+  border:1px solid #d8c3a244;
+  border-radius:20px;
+  background:#ffffff0a;
+  transition:.4s;
+}
+
+.wish:hover { transform:translateY(-7px); background:#ffffff17; }
+
+.wish-icon { font-size:38px; margin-bottom:15px; }
+
+.wish h3 {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#f3d8e1;
+  margin-bottom:10px;
+}
+
+.wish p { font-size:13px; line-height:1.9; color:#d9ceda; }
+
+.gift-section {
+  background:linear-gradient(140deg,#29253e,#49364d);
+}
+
+.gift {
+  font-size:95px;
+  display:block;
+  margin:35px auto;
+  border:0;
+  background:none;
+  transition:.4s;
+  animation:giftGlow 2s infinite alternate;
+}
+
+@keyframes giftGlow {
+  to { filter:drop-shadow(0 0 20px #f3c9d9); }
+}
+
+.gift:hover { transform:scale(1.12) rotate(-5deg); }
+
+#gift-message {
+  display:none;
+  max-width:600px;
+  margin:30px auto;
+  padding:30px;
+  border:1px solid #e8cfa5;
+  border-radius:20px;
+  background:#ffffff12;
+  animation:appear 1s ease;
+}
+
+#gift-message h3 {
+  font-family:'Great Vibes',cursive;
+  font-size:45px;
+  color:#f4cddd;
+  margin-bottom:15px;
+}
+
+#gift-message p {
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  line-height:2;
+}
+
+.music {
+  background:#202039;
+}
+
+.music-card {
+  max-width:430px;
+  margin:auto;
+  padding:35px;
+  border-radius:25px;
+  background:linear-gradient(140deg,#44334d,#29273e);
+  border:1px solid #e4cda24c;
+}
+
+.music-icon { font-size:45px; margin-bottom:15px; }
+
+.music-card button {
+  padding:13px 27px;
+  border:1px solid #e4cda2;
+  border-radius:30px;
+  background:transparent;
+  color:#f8e8d4;
+  margin-top:20px;
+}
+
+.final {
+  min-height:75vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at center,#58425b,#17182c 70%);
+}
+
+.final h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(55px,11vw,90px);
+  font-weight:400;
+  color:#f3cfdf;
+  margin:25px 0;
+}
+
+.final p {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-style:italic;
+  line-height:2;
+}
+
+footer {
+  text-align:center;
+  padding:35px 15px;
+  background:#141525;
+  color:#cbb6c8;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.snow {
+  position:fixed;
+  top:-20px;
+  z-index:10;
+  pointer-events:none;
+  color:white;
+  opacity:.8;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) translateX(35px); opacity:0; }
+}
+
+@media(max-width:600px) {
+  section { padding:75px 18px; }
+  .letter { padding:27px 20px; }
+  .letter p { font-size:16px; }
+  .wish-grid { gap:10px; }
+  .wish { padding:23px 12px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="intro">
+  <div class="intro-tree">🎄</div>
+  <div class="intro-small">A CHRISTMAS SURPRISE FOR</div>
+  <h1 class="intro-title">Ellah</h1>
+  <p style="font-family:'Playfair Display';font-style:italic">
+    Somewhere between the stars and snowflakes,<br>
+    there's a little wish meant only for you.
+  </p>
+  <button class="open-btn" onclick="openPage()">
+    Unwrap your Christmas surprise ♡
+  </button>
+</div>
+
+<div id="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">24 DECEMBER · CHRISTMAS EVE</div>
+
+    <h1>Merry Christmas</h1>
+
+    <p>
+      To my favourite person,<br>
+      my Ellah, my Babyyy. ❤️
+    </p>
+
+    <div class="hero-icon">🎄 ✨ ❄️</div>
+
+    <p style="font-size:17px">
+      If Christmas is a season of magic,<br>
+      you're my favourite part of it.
+    </p>
+
+    <div class="scroll">A LITTLE CHRISTMAS STORY ↓</div>
+  </div>
+</header>
+
+<!-- LETTER -->
+<section style="background:#202039">
+  <div class="label">A LETTER FROM MY HEART</div>
+  <h2 class="title">Dear Babyyy...</h2>
+
+  <div class="letter">
+    <p>My dearest Ellah,
+
+Merry Christmas Eve, Babyyy! ❤️
+
+I wish I could be right beside you tonight, watching the Christmas lights, enjoying the beautiful atmosphere, and making little memories together.
+
+Even if we're not in the same place, I hope you can feel how special you are to me.
+
+You make my days brighter in ways I can't always explain. Your smile, your little habits, our conversations, and even our silly moments mean so much to me.
+
+This Christmas, I don't have a thousand gifts to give you, but I have something I truly want to give: my time, my honesty, my effort, and a heart that wants to keep growing with you.
+
+I hope your Christmas is filled with happiness, warmth, peace, and everything that makes you smile.
+
+And whenever you look at the Christmas lights tonight, remember that someone is wishing for your happiness from afar.
+
+I love you, my Babyyy.
+
+Merry Christmas, Ellah. ❤️</p>
+
+    <div class="signature">With all my love ♡</div>
+  </div>
+</section>
+
+<!-- CHRISTMAS WISHES -->
+<section class="winter">
+  <div class="label">MY WISHES FOR YOU</div>
+  <h2 class="title">A Little Christmas Magic</h2>
+
+  <div class="wish-grid">
+
+    <div class="wish">
+      <div class="wish-icon">🌷</div>
+      <h3>Happiness</h3>
+      <p>May your days be filled with beautiful reasons to smile.</p>
+    </div>
+
+    <div class="wish">
+      <div class="wish-icon">✨</div>
+      <h3>Dreams</h3>
+      <p>May every dream you're working towards find its way to you.</p>
+    </div>
+
+    <div class="wish">
+      <div class="wish-icon">🧸</div>
+      <h3>Comfort</h3>
+      <p>May you always feel appreciated, supported, and understood.</p>
+    </div>
+
+    <div class="wish">
+      <div class="wish-icon">❤️</div>
+      <h3>Our Love</h3>
+      <p>May we keep learning, laughing, and growing together.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="gift-section">
+  <div class="label">THERE'S SOMETHING FOR YOU</div>
+  <h2 class="title">A Little Gift 🎁</h2>
+
+  <p style="font-family:'Playfair Display';font-style:italic">
+    I saved one last surprise especially for you.
+  </p>
+
+  <button class="gift" onclick="openGift()" aria-label="Open Christmas gift">
+    🎁
+  </button>
+
+  <div id="gift-message">
+    <h3>Surprise, Babyyy! ❤️</h3>
+    <p>
+      If I could wrap up one feeling and put it under
+      your Christmas tree, it would be how grateful
+      I am to have you in my life.
+
+      <br><br>
+
+      You are not just a Christmas wish.
+      You're someone I genuinely hope to make
+      beautiful memories with.
+
+      <br><br>
+
+      Sending you a thousand virtual kisses
+      and the warmest Christmas wishes! 💗
+
+      <br><br>
+
+      I love you, Ellah. ♡
+    </p>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music">
+  <div class="label">A MELODY FOR YOU</div>
+  <h2 class="title">Christmas Sounds Better With You</h2>
+
+  <div class="music-card">
+    <div class="music-icon">🎶</div>
+    <p style="font-family:'Playfair Display';font-size:19px">
+      A little music for your Christmas night.
+    </p>
+
+    <audio id="song" loop preload="none">
+      <source src="christmas.mp3" type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+      ▶ Play Christmas Music
+    </button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div style="font-size:45px">🌙 ⭐</div>
+
+  <h2>My Favourite Gift Is You</h2>
+
+  <p>
+    No matter how far apart we may be,<br>
+    you have a special place in my heart.
+  </p>
+
+  <div style="font-size:35px;margin-top:30px">❤️</div>
+
+  <p style="margin-top:20px;color:#e9c5d6">
+    Merry Christmas, my Babyyy.
+  </p>
+</section>
+
+<footer>
+  MADE WITH LOVE, JUST FOR ELLAH ♡
+  <br><br>
+  CHRISTMAS EVE · 2026
+</footer>
+
+</div>
+
+<script>
+
+// OPEN WEBSITE
+function openPage() {
+  document.getElementById("intro").classList.add("hide");
+  document.getElementById("main").classList.add("show");
+}
+
+// OPEN GIFT
+function openGift() {
+  const gift = document.getElementById("gift-message");
+
+  if (gift.style.display === "block") {
+    gift.style.display = "none";
+  } else {
+    gift.style.display = "block";
+    gift.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  }
+}
+
+// MUSIC
+const song = document.getElementById("song");
+const musicBtn = document.getElementById("musicBtn");
+
+async function toggleMusic() {
+  if (song.paused) {
+    try {
+      await song.play();
+      musicBtn.innerHTML = "Ⅱ Pause Music";
+    } catch(e) {
+      musicBtn.innerHTML = "Music unavailable";
+    }
+  } else {
+    song.pause();
+    musicBtn.innerHTML = "▶ Play Christmas Music";
+  }
+}
+
+// SNOWFALL
+function createSnow() {
+  const snow = document.createElement("div");
+
+  snow.className = "snow";
+  snow.innerHTML = ["❄","❅","✧","•"][
+    Math.floor(Math.random()*4)
+  ];
+
+  snow.style.left = Math.random()*100 + "vw";
+  snow.style.fontSize = (10+Math.random()*18) + "px";
+
+  const duration = 6+Math.random()*8;
+  snow.style.animationDuration = duration+"s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(),duration*1000);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(createSnow,250);
+}
+
+song.addEventListener("ended", () => {
+  musicBtn.innerHTML = "▶ Play Christmas Music";
+});
+
+</script>
+
+</body>
+</html>
