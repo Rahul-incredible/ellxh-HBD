@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireworks Celebration</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#070b24}
+canvas,.sky{position:fixed;inset:0;width:100%;height:100%}
+.sky{overflow:hidden}
+.sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #cfe0ff;animation:tw 3s ease-in-out infinite alternate}
+.sky b{position:absolute;left:-30%;width:160%;height:45%;top:2%;filter:blur(38px);border-radius:50%;opacity:.45;background:linear-gradient(90deg,transparent,#2dffa6,#19c8d8,transparent);animation:au 11s ease-in-out infinite alternate}
+.sky b:nth-of-type(2){top:18%;background:linear-gradient(90deg,transparent,#7b5cff,#2dffa6,transparent);animation-duration:15s;animation-direction:alternate-reverse}
+.sky b:nth-of-type(3){top:-8%;background:linear-gradient(90deg,#d65cff,transparent,#3ad1ff);opacity:.3;animation-duration:19s}
+@keyframes au{from{transform:translateX(-12%) rotate(-12deg) scaleY(.7)}to{transform:translateX(12%) rotate(8deg) scaleY(1.2)}}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+h1{position:relative;margin:0;padding:18px;text-align:center;font:400 clamp(1.6rem,6vw,3rem)/1.5 Pacifico,cursive;color:#ffd1ec;text-shadow:0 0 10px #ff6fb5,0 0 26px #ff6fb5}
+.bar{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:10px}
+button{font:500 1.05rem Fredoka,sans-serif;padding:11px 20px;border-radius:30px;border:1px solid #ffcf6b;background:#14102ecc;color:#fff3d6;cursor:pointer}
+#wish{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+#wish[hidden]{display:none}
+#wish p{max-width:22em;padding:28px;border-radius:28px;background:#14102ecc;border:2px dashed #ff9fd0;text-align:center;font:1.5rem/1.8 Pacifico,cursive;color:#ffe3f3}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><b></b><b></b><b></b></div>
+<canvas id="c"></canvas>
+<h1>Happy New Year 2027 ✨</h1>
+<div id="wish" hidden><p>May your 2027 be as bright as these fireworks, full of smiles, good health and sweet surprises. 💖</p></div>
+<div class="bar">
+  <button id="again">Play again</button>
+  <button id="next">Next page ➜</button>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),wish=document.getElementById('wish');
+let W,H,rockets=[],sparks=[],dots=[],img=null,start=0,box;
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+function size(){
+  W=c.width=innerWidth;H=c.height=innerHeight;
+  if(img)build();
+}
+function launch(){
+  rockets.push({x:rand(W*.1,W*.9),y:H,ty:rand(H*.1,H*.5),hue:rand(0,360)});
+}
+function burst(px,py,hue){
+  for(let i=0;i<90;i++){
+    const a=rand(0,Math.PI*2),s=Math.sqrt(Math.random())*5;
+    sparks.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,hue});
+  }
+}
+function build(){
+  const w=Math.min(W*.85,H*.62);
+  box={x:(W-w)/2,y:(H-w)/2,w};
+  dots=[];
+  const step=Math.max(3,w/90);
+  const o=document.createElement('canvas');
+  o.width=o.height=Math.ceil(w/step);
+  const g=o.getContext('2d');
+  g.drawImage(img,0,0,o.width,o.height);
+  try{
+    const p=g.getImageData(0,0,o.width,o.height).data;
+    for(let j=0;j<o.height;j++)for(let i=0;i<o.width;i++){
+      if(Math.hypot(i*step-w/2,j*step-w/2)>w/2-step)continue;
+      const k=(j*o.width+i)*4;
+      dots.push({tx:box.x+i*step,ty:box.y+j*step,d:rand(0,900),s:step,col:`rgb(${p[k]},${p[k+1]},${p[k+2]})`});
+    }
+  }catch(e){} // opened from disk: photo fades in without photo sparks
+  replay();
+}
+function replay(){
+  start=performance.now();
+  for(const d of dots){
+    const a=rand(0,Math.PI*2),r=rand(40,Math.max(W,H)*.6);
+    d.sx=W/2+Math.cos(a)*r;d.sy=H*.4+Math.sin(a)*r;
+  }
+  burst(W/2,H*.4,45);
+}
+function frame(now){
+  x.globalCompositeOperation='destination-out';
+  x.fillStyle='rgba(0,0,0,.25)';
+  x.fillRect(0,0,W,H);
+  if(Math.random()<.04)launch();
+  x.globalCompositeOperation='lighter';
+  rockets=rockets.filter(r=>{
+    r.y-=8;
+    x.fillStyle=`hsl(${r.hue},100%,75%)`;
+    x.fillRect(r.x,r.y,3,8);
+    if(r.y<=r.ty){burst(r.x,r.y,r.hue);return false}
+    return true;
+  });
+  sparks=sparks.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.vy*=.98;p.life-=.012;
+    x.fillStyle=`hsla(${p.hue},100%,65%,${p.life})`;
+    x.fillRect(p.x,p.y,2.5,2.5);
+    return p.life>0;
+  });
+  x.globalCompositeOperation='source-over';
+  if(img&&wish.hidden){
+    const t=now-start;
+    for(const d of dots){
+      const k=Math.min(1,Math.max(0,(t-d.d)/2000)),e=1-Math.pow(1-k,3);
+      if(!k)continue;
+      x.fillStyle=d.col;
+      x.fillRect(d.sx+(d.tx-d.sx)*e,d.sy+(d.ty-d.sy)*e,d.s*.8,d.s*.8);
+    }
+    const fade=Math.min(1,Math.max(0,(t-3200)/1800));
+    if(fade){
+      x.save();x.globalAlpha=fade;x.beginPath();
+      x.arc(box.x+box.w/2,box.y+box.w/2,box.w/2,0,Math.PI*2);
+      x.lineWidth=6;x.strokeStyle='#ff9fd0';x.shadowColor='#ff6fb5';x.shadowBlur=25;x.stroke();
+      x.clip();x.drawImage(img,box.x,box.y,box.w,box.w);x.restore();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+document.getElementById('again').onclick=()=>{replay()};
+document.getElementById('next').onclick=e=>{
+  wish.hidden=!wish.hidden;
+  e.target.textContent=wish.hidden?'Next page ➜':'⬅ Back';
+  if(wish.hidden&&img)replay();else{launch();launch();launch()}
+};
+for(let n=0;n<160;n++){
+  const s=document.createElement('i'),r=rand(1,3);
+  s.style.cssText=`left:${rand(0,100)}%;top:${rand(0,100)}%;width:${r}px;height:${r}px;animation-delay:-${rand(0,6)}s`;
+  document.getElementById('sky').appendChild(s);
+}
+addEventListener('resize',size);
+size();launch();launch();
+const photo=new Image();
+photo.onload=()=>{img=photo;build()};
+photo.src='her.jpg';
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
