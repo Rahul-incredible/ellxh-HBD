@@ -56,7 +56,7 @@ function launch(){
 }
 
 function burst(px,py,hue){
-  for(let i=0;i<90;i++){
+  for(let i=0;i<130;i++){
     const a=rand(0,Math.PI*2),s=Math.sqrt(Math.random())*5;
     sparks.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,hue});
   }
@@ -98,7 +98,7 @@ function frame(now){
   x.fillStyle='rgba(0,0,0,.25)';
   x.fillRect(0,0,W,H);
 
-  if(Math.random()<.04)launch();
+  if(Math.random()<.13)launch();
   x.globalCompositeOperation='lighter';
   rockets=rockets.filter(r=>{
     r.y-=8;
@@ -147,7 +147,7 @@ for(let n=0;n<160;n++){
   document.getElementById('sky').appendChild(s);
 }
 addEventListener('resize',size);
-size();launch();launch();
+size();for(let n=0;n<6;n++)launch();
 document.getElementById('next').onclick=e=>{
   const w=document.getElementById('wish');
   w.hidden=!w.hidden;
