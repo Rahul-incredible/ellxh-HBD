@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Enchanted New Year ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --lavender: #dcd4ff;
+  --pink: #ffd9e8;
+  --blue: #c9e8ff;
+  --purple: #7763a8;
+  --deep: #42375f;
+  --cream: #fffaf2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: #eee9ff;
+  color: var(--deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #fff4f7 0%, transparent 30%),
+    radial-gradient(circle at 85% 75%, #c8e8ff 0%, transparent 35%),
+    linear-gradient(145deg,#eee6ff,#d8eaff,#ffe4ed);
+}
+
+#app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .3;
+  background-image:
+    radial-gradient(#fff 1px,transparent 1px);
+  background-size: 35px 35px;
+}
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
+  animation: enter .65s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  width: min(100%,650px);
+  text-align: center;
+  position: relative;
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(42px,9vw,76px);
+  line-height: 1.12;
+  color: #69558e;
+}
+
+h2 {
+  font-size: clamp(30px,6vw,46px);
+  color: #69558e;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.subtitle {
+  color: #887ca6;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: #9b82b8;
+  margin-bottom: 20px;
+}
+
+.main-art {
+  font-size: clamp(100px,22vw,170px);
+  display: block;
+  margin: 10px auto;
+  filter: drop-shadow(0 15px 15px #8b78b533);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.primary {
+  background: linear-gradient(120deg,#a991dc,#8d9ee0);
+  border: 0;
+  padding: 15px 30px;
+  border-radius: 40px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px #9988ce55;
+  transition: .25s;
+  margin-top: 25px;
+}
+
+.primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #9988ce77;
+}
+
+.secondary {
+  background: #ffffffaa;
+  border: 1px solid #c8b8e8;
+  padding: 13px 24px;
+  border-radius: 30px;
+  color: #79689c;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 8px;
+}
+
+.small-note {
+  font-size: 11px;
+  color: #9b8eaf;
+  margin-top: 20px;
+}
+
+/* Floating decorations */
+
+.decoration {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 4s ease-in-out infinite;
+  opacity: .7;
+}
+
+.d1 { top: 12%; left: 8%; font-size: 30px; }
+.d2 { top: 25%; right: 8%; font-size: 25px; animation-delay: 1s; }
+.d3 { bottom: 15%; left: 10%; font-size: 35px; animation-delay: 2s; }
+.d4 { bottom: 20%; right: 10%; font-size: 25px; }
+
+/* Storybook */
+
+.book {
+  background: #fffaf0;
+  border: 2px solid #e5d8ee;
+  border-radius: 25px;
+  padding: 35px 25px;
+  box-shadow: 0 20px 50px #8675a52b;
+  max-width: 510px;
+  margin: 25px auto 0;
+}
+
+.book p {
+  color: #827494;
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+.guide {
+  font-size: 95px;
+  display: block;
+  margin: 15px;
+  animation: float 3s infinite;
+}
+
+.name {
+  color: #a47bc2;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+}
+
+/* Game */
+
+.game-panel {
+  background: #ffffffbd;
+  border: 2px solid white;
+  border-radius: 25px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px #8174a52b;
+  margin-top: 25px;
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.star {
+  font-size: 25px;
+  opacity: .3;
+  transition: .3s;
+}
+
+.star.collected {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px #e5b951);
+  animation: pop .4s;
+}
+
+@keyframes pop {
+  50% { transform: scale(1.5); }
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.choice {
+  background: linear-gradient(145deg,#fff,#f4edff);
+  border: 2px solid #e5d9f5;
+  border-radius: 18px;
+  padding: 20px 8px;
+  cursor: pointer;
+  color: #796b9a;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 115px;
+  transition: .25s;
+}
+
+.choice span {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.choice:hover {
+  transform: translateY(-5px);
+  background: #fff5fb;
+  border-color: #c4a8e7;
+}
+
+.feedback {
+  margin-top: 20px;
+  font-size: 13px;
+  min-height: 45px;
+  color: #8974a5;
+}
+
+/* Garden */
+
+.garden {
+  background: linear-gradient(160deg,#d8f0e7,#d9e6ff,#f3dafa);
+  border-radius: 25px;
+  padding: 30px 15px;
+  margin-top: 25px;
+  border: 2px solid white;
+}
+
+.garden-items {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.garden-item {
+  background: #ffffffa8;
+  border: 1px solid white;
+  border-radius: 18px;
+  height: 110px;
+  font-size: 38px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.garden-item:hover {
+  transform: scale(1.08);
+}
+
+.garden-item.found {
+  opacity: .45;
+  pointer-events: none;
+}
+
+/* Gift */
+
+.gift {
+  font-size: 130px;
+  display: block;
+  cursor: pointer;
+  animation: giftFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 15px 15px #a48cc955);
+}
+
+@keyframes giftFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.gift-message {
+  background: #fffaf2;
+  border: 2px solid #e7d7ef;
+  border-radius: 25px;
+  padding: 35px 25px;
+  margin-top: 25px;
+  box-shadow: 0 15px 35px #8e78a82b;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Confetti */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 20;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:480px) {
+  .choices { gap: 7px; }
+  .choice { padding: 15px 4px; font-size: 11px; }
+  .choice span { font-size: 32px; }
+  .game-panel { padding: 22px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <div class="decoration d1">✦</div>
+  <div class="decoration d2">☁️</div>
+  <div class="decoration d3">🌸</div>
+  <div class="decoration d4">✨</div>
+
+  <!-- SCREEN 1: WELCOME -->
+
+  <section class="screen active" id="welcome">
+    <div class="content">
+
+      <div class="eyebrow">✧ A FAIRYTALE MADE JUST FOR YOU ✧</div>
+
+      <span class="main-art">🏰</span>
+
+      <h1>The Enchanted<br>New Year</h1>
+
+      <p class="subtitle">
+        A little adventure awaits, Princess Ellah.
+      </p>
+
+      <p class="subtitle">
+        Somewhere beyond the clouds, a magical
+        kingdom needs your help...
+      </p>
+
+      <button class="primary" onclick="showScreen('intro')">
+        Enter the Kingdom ✨
+      </button>
+
+      <p class="small-note">
+        BEST EXPERIENCED WITH A LITTLE IMAGINATION ♡
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 2: INTRODUCTION -->
+
+  <section class="screen" id="intro">
+    <div class="content">
+
+      <div class="eyebrow">CHAPTER 01 · THE BEGINNING</div>
+
+      <h2>Once upon a time...</h2>
+
+      <span class="guide">🐰</span>
+
+      <div class="book">
+
+        <h3 style="color:#a17cb7;">
+          Meet Lumi!
+        </h3>
+
+        <p>
+          Hello, Princess Ellah!
+          I'm Lumi, the little guardian of this kingdom.
+        </p>
+
+        <p>
+          Something magical happened last night.
+          Three wishing stars disappeared from our sky!
+        </p>
+
+        <p>
+          Without them, the kingdom cannot welcome
+          the beautiful year of 2027.
+        </p>
+
+        <p>
+          Will you help me find them?
+        </p>
+
+        <p style="font-weight:700;color:#ad86c2;">
+          P.S. There's a special surprise waiting for you!
+        </p>
+
+      </div>
+
+      <button class="primary" onclick="showScreen('game')">
+        Let's Find The Stars! ⭐
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 3: MINI GAME -->
+
+  <section class="screen" id="game">
+    <div class="content">
+
+      <div class="eyebrow">CHAPTER 02 · THE THREE WISHES</div>
+
+      <h2>The Star Quest</h2>
+
+      <p class="subtitle">
+        Solve three little challenges to collect your stars.
+      </p>
+
+      <div class="progress">
+        <span class="star" id="star0">⭐</span>
+        <span class="star" id="star1">⭐</span>
+        <span class="star" id="star2">⭐</span>
+      </div>
+
+      <div class="game-panel">
+
+        <span style="font-size:65px;" id="challengeEmoji">🌙</span>
+
+        <h3 id="question" style="margin-top:15px;">
+          The Moon's Riddle
+        </h3>
+
+        <p id="questionText" class="subtitle">
+          What shines in the night sky
+          but isn't the moon?
+        </p>
+
+        <div class="choices" id="choices">
+
+          <button class="choice" onclick="answer(0)">
+            <span>🌷</span>
+            A flower
+          </button>
+
+          <button class="choice" onclick="answer(1)">
+            <span>⭐</span>
+            A star
+          </button>
+
+          <button class="choice" onclick="answer(2)">
+            <span>🐟</span>
+            A fish
+          </button>
+
+        </div>
+
+        <div class="feedback" id="feedback">
+          Choose wisely, little adventurer!
+        </div>
+
+      </div>
+
+      <button class="secondary" onclick="showScreen('intro')">
+        ← Back to story
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 4: ENCHANTED GARDEN -->
+
+  <section class="screen" id="garden">
+    <div class="content">
+
+      <div class="eyebrow">CHAPTER 03 · THE SECRET GARDEN</div>
+
+      <h2>Find the Hidden Magic</h2>
+
+      <p class="subtitle">
+        Three enchanted flowers are hiding little surprises.
+        Find the magic star!
+      </p>
+
+      <div class="garden">
+
+        <span style="font-size:65px;">🧚‍♀️</span>
+
+        <div class="garden-items" id="gardenItems">
+
+          <button class="garden-item" onclick="findFlower(this,0)">🌷</button>
+          <button class="garden-item" onclick="findFlower(this,1)">🌸</button>
+          <button class="garden-item" onclick="findFlower(this,2)">🌼</button>
+          <button class="garden-item" onclick="findFlower(this,3)">🌺</button>
+          <button class="garden-item" onclick="findFlower(this,4)">🪻</button>
+          <button class="garden-item" onclick="findFlower(this,5)">🌹</button>
+
+        </div>
+
+        <p id="gardenFeedback" class="feedback">
+          Tap the flowers to discover their secrets!
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 5: THE FINAL JOURNEY -->
+
+  <section class="screen" id="journey">
+    <div class="content">
+
+      <div class="eyebrow">CHAPTER 04 · THE LAST STAR</div>
+
+      <span class="main-art">🌠</span>
+
+      <h2>You did it!</h2>
+
+      <div class="book">
+
+        <p>
+          The three wishing stars are back in the sky!
+        </p>
+
+        <p>
+          The clouds are glowing, the flowers are dancing,
+          and the kingdom is ready for 2027.
+        </p>
+
+        <p>
+          But Lumi has one last thing to show you...
+        </p>
+
+        <h3 style="color:#a17cb7;margin-top:20px;">
+          Your very own New Year gift!
+        </h3>
+
+      </div>
+
+      <button class="primary" onclick="showScreen('gift')">
+        Unlock My Gift 🎁
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 6: GIFT -->
+
+  <section class="screen" id="gift">
+    <div class="content">
+
+      <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+
+      <h2>Your Magical Gift</h2>
+
+      <p class="subtitle">
+        You found every star. Now tap your present!
+      </p>
+
+      <span class="gift" id="giftBox" onclick="openGift()">
+        🎁
+      </span>
+
+      <p class="small-note" id="giftHint">
+        A tiny surprise is waiting inside...
+      </p>
+
+      
+<div class="gift-message hidden" id="giftMessage">
+
+    <span style="font-size:65px;">💌</span>
+
+    <h2 style="font-size:35px;margin:15px 0;">
+        Hey Babyyy! ❤️
+    </h2>
+
+    <p style="font-family:'Playfair Display',serif;
+       font-size:23px;color:#a17cb7;">
+        A little letter from your stubborn idiot...
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:20px;">
+        Dear Ellah,
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        Before we step into 2027, there's something
+        I really want to tell you.
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        I know I'm sometimes too stubborn, my ego
+        gets in the way, and I can act like the
+        biggest idiot ever. 😭
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        I know we had our little fight, and I'm
+        genuinely sorry for my part in it.
+        I never wanted my words or stubbornness
+        to make you feel hurt or unappreciated.
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        I'm not perfect, Babyyy. Sometimes I get
+        things wrong, but I really want to learn
+        to understand you better, listen more,
+        and handle things with more patience.
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        And unfortunately for you, this stubborn
+        idiot still plans on annoying you with
+        silly jokes, random messages and unlimited
+        nonsense. 😂❤️
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        I hope we leave the misunderstandings
+        behind and fill this new year with more
+        laughter, understanding and beautiful memories.
+    </p>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        You deserve happiness, peace and all the
+        beautiful things life has waiting for you.
+    </p>
+
+    <h3 style="font-family:'Playfair Display',serif;
+       color:#a17cb7;margin-top:25px;font-size:25px;">
+        I'm genuinely sorry, Babyyy. 🥹
+    </h3>
+
+    <p style="font-size:14px;color:#827494;margin-top:15px;">
+        Thank you for being part of my world.
+        Let's make 2027 a little more beautiful.
+    </p>
+
+    <p style="font-family:'Playfair Display',serif;
+       font-style:italic;font-size:25px;
+       color:#a17cb7;margin-top:25px;">
+        Your stubborn idiot, always. ❤️
+    </p>
+
+    <p style="margin-top:15px;font-size:12px;">
+        HAPPY NEW YEAR 2027 ✨
+    </p>
+
+</div>
+
+      <button class="secondary" onclick="showScreen('final')">
+        Continue to the final page
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- SCREEN 7: ENDING -->
+
+  <section class="screen" id="final">
+    <div class="content">
+
+      <div class="eyebrow">THE END OF THIS CHAPTER</div>
+
+      <span class="main-art">🌈</span>
+
+      <h1>And they lived<br>happily ever after...</h1>
+
+      <p class="subtitle">
+        Well, this is just the beginning of another adventure.
+      </p>
+
+      <div class="book">
+
+        <h3 style="color:#a17cb7;">
+          The End? Never! ♡
+        </h3>
+
+        <p>
+          May your 2027 be as colourful as this
+          little fairytale.
+        </p>
+
+        <p>
+          Lots of smiles, lots of adventures,
+          and lots of beautiful little moments.
+        </p>
+
+        <h2 style="font-size:30px;margin-top:20px;">
+          Happy 2027, Ellah! ✨
+        </h2>
+
+      </div>
+
+      <button class="primary" onclick="restart()">
+        Relive The Magic ↻
+      </button>
+
+    </div>
+  </section>
+
+</div>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+// MINI GAME QUESTIONS
+
+const questions = [
+  {
+    emoji:"🌙",
+    title:"The Moon's Riddle",
+    text:"What shines in the night sky but isn't the moon?",
+    options:[
+      ["🌷","A flower"],
+      ["⭐","A star"],
+      ["🐟","A fish"]
+    ],
+    correct:1,
+    success:"Correct! You found the first wishing star! ⭐"
+  },
+  {
+    emoji:"🧚‍♀️",
+    title:"The Fairy's Question",
+    text:"What can fly without wings in a fairytale?",
+    options:[
+      ["☁️","A cloud"],
+      ["🪨","A stone"],
+      ["🪑","A chair"]
+    ],
+    correct:0,
+    success:"Wonderful! The second star is yours! ⭐"
+  },
+  {
+    emoji:"🏰",
+    title:"The Castle's Secret",
+    text:"What makes a wish special?",
+    options:[
+      ["💰","Money"],
+      ["💖","Hope"],
+      ["🍕","Pizza"]
+    ],
+    correct:1,
+    success:"Amazing! You collected all three stars! ⭐"
+  }
+];
+
+let currentQuestion = 0;
+let stars = 0;
+
+function loadQuestion() {
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("challengeEmoji").innerText = q.emoji;
+  document.getElementById("question").innerText = q.title;
+  document.getElementById("questionText").innerText = q.text;
+  document.getElementById("feedback").innerText =
+    "Choose wisely, little adventurer!";
+
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+
+  q.options.forEach((option,index) => {
+
+    const btn = document.createElement("button");
+    btn.className = "choice";
+
+    const icon = document.createElement("span");
+    icon.innerText = option[0];
+
+    btn.appendChild(icon);
+    btn.appendChild(document.createTextNode(option[1]));
+
+    btn.onclick = () => answer(index);
+
+    choices.appendChild(btn);
+  });
+
+}
+
+function answer(index) {
+
+  const q = questions[currentQuestion];
+
+  if(index === q.correct) {
+
+    stars++;
+
+    document.getElementById("star" + (stars-1))
+      .classList.add("collected");
+
+    document.getElementById("feedback").innerText = q.success;
+
+    document.querySelectorAll(".choice").forEach(btn => {
+      btn.disabled = true;
+      btn.style.opacity = ".5";
+    });
+
+    const next = document.createElement("button");
+    next.className = "primary";
+    next.innerText = currentQuestion === 2
+      ? "Enter the Secret Garden 🌸"
+      : "Next Challenge ✨";
+
+    next.onclick = () => {
+
+      currentQuestion++;
+
+      if(currentQuestion < 3) {
+        loadQuestion();
+      } else {
+        showScreen("garden");
+      }
+    };
+
+    document.getElementById("choices").appendChild(next);
+
+  } else {
+
+    document.getElementById("feedback").innerText =
+      "Not quite! Try another answer, adventurer. 🌷";
+  }
+
+}
+
+
+// SECRET GARDEN
+
+const flowerMessages = [
+  "A little butterfly says hello! 🦋",
+  "A sleepy fairy was hiding here! 🧚",
+  "You discovered a tiny rainbow! 🌈",
+  "The magic star was hiding here! ⭐",
+  "A little bunny sends you a hug! 🐰",
+  "A flower wishes you happiness! 🌸"
+];
+
+let gardenFound = false;
+
+function findFlower(button,index) {
+
+  if(button.classList.contains("found")) return;
+
+  if(index === 3 && !gardenFound) {
+
+    gardenFound = true;
+
+    button.innerText = "⭐";
+    button.classList.add("found");
+
+    document.getElementById("gardenFeedback").innerText =
+      flowerMessages[index];
+
+    setTimeout(() => {
+      showScreen("journey");
+    },1300);
+
+  } else {
+
+    button.innerText = ["🦋","🧚","🌈","⭐","🐰","🌸"][index];
+    button.classList.add("found");
+
+    document.getElementById("gardenFeedback").innerText =
+      flowerMessages[index];
+  }
+
+}
+
+
+// OPEN THE GIFT
+
+let opened = false;
+
+function openGift() {
+
+  if(opened) return;
+
+  opened = true;
+
+  document.getElementById("giftBox").innerText = "💝";
+
+  document.getElementById("giftHint").innerText =
+    "Your surprise has been unlocked!";
+
+  document.getElementById("giftMessage")
+    .classList.remove("hidden");
+
+  confetti();
+}
+
+
+// CONFETTI EFFECT
+
+function confetti() {
+
+  const symbols = ["✨","💗","⭐","🌸","🎀","💜"];
+
+  for(let i=0;i<65;i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.innerText =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    piece.style.left = Math.random()*100+"vw";
+    piece.style.fontSize = (12+Math.random()*20)+"px";
+    piece.style.animationDuration =
+      (3+Math.random()*4)+"s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(),7000);
+  }
+}
+
+
+// RESTART THE EXPERIENCE
+
+function restart() {
+
+  stars = 0;
+  currentQuestion = 0;
+  opened = false;
+  gardenFound = false;
+
+  document.querySelectorAll(".star").forEach(star => {
+    star.classList.remove("collected");
+  });
+
+  document.getElementById("giftBox").innerText = "🎁";
+
+  document.getElementById("giftHint").innerText =
+    "A tiny surprise is waiting inside...";
+
+  document.getElementById("giftMessage")
+    .classList.add("hidden");
+
+  document.querySelectorAll(".garden-item").forEach((item,index) => {
+    item.classList.remove("found");
+    item.innerText = ["🌷","🌸","🌼","🌺","🪻","🌹"][index];
+  });
+
+  loadQuestion();
+  showScreen("welcome");
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
